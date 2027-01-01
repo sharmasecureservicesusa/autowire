@@ -26,13 +26,15 @@ func main() {
 
   newWgInterface, err := initialize(b)
   if err != nil {
-    log.Fatal(err)
+    log.Fatal("FATAL: ", err)
   }
 
-  b.Monitor(config.CS_FullKVPrefix, *newWgInterface)
+  b.MonitorKv(config.CS_FullKVPrefix, *newWgInterface)
+  if config.GC_Enable {
+    b.MonitorNodes(config.CS_FullKVPrefix, *newWgInterface)
+  }
 
 }
-
 
 
 func initialize(backend backendModule.Backend) (*wireguard.Interface, error) {
